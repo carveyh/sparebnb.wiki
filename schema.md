@@ -93,7 +93,8 @@
 |-------------------|-----------|--------------------------------|
 | `id`              | bigint    | not null, primary key          |
 | `reservation_id`  | bigint    | not null, indexed, foreign key |
-| `review_text`     | text      | not null                       |
+| `reviewer_id`     | bigint    | not null, indexed, foreign key |
+| `body`            | text      | not null                       |
 | `private_message` | text      |                                |
 | `overall_rating`  | integer   | not null                       |
 | `cleanliness`     | integer   | not null                       |
@@ -117,12 +118,12 @@
 |-----------------------|-----------|--------------------------------|
 | `id`                  | bigint    | not null, primary key          |
 | `reservation_id`      | bigint    | not null, indexed, foreign key |
-| `review_text`         | text      | not null                       |
+| `body`                | text      | not null                       |
 | `private_message`     | text      |                                |
 | `overall_rating`      | integer   | not null                       |
 | `cleanliness`         | integer   | not null                       |
 | `communication`       | integer   | not null                       |
-| `observe_house_rules` | integer   | not null                       |
+| `respect_rules`       | integer   | not null                       |
 | `recommend`           | boolean   | not null                       |
 | `created_at`          | datetime  | not null                       |
 | `updated_at`          | datetime  | not null                       |
@@ -131,4 +132,5 @@
 + index on `reservation_id`
 + `belongs_to reservation`
 
+<!-- respect_rules represents a 1-5 rating on whether guest observed house rules -->
 <!-- include through_source has_many associations? -->
